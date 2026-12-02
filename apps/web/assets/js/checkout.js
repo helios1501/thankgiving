@@ -1,10 +1,17 @@
 import {
   addToCart,
+  clearCart,
   formatVnd,
   getCartDetails,
   removeFromCart,
   updateCartQuantity,
 } from './cart.js';
+import {
+  bindCopyChips,
+  buildDoneSummaryHtml,
+  getApiBase,
+  renderQrBoxHtml,
+} from './qr-ui.js';
 
 const WARDS_BY_PROVINCE = {
   'TP. Hồ Chí Minh': ['Phường Bến Nghé', 'Phường Bến Thành', 'Phường Thảo Điền', 'Phường Phú Mỹ Hưng'],
@@ -14,6 +21,9 @@ const WARDS_BY_PROVINCE = {
 };
 
 let promoApplied = false;
+let activeOrderId = null;
+let countdownTimer = null;
+let pollTimer = null;
 
 function initProvinceSelect() {
   const provinceEl = document.getElementById('checkout-province');
@@ -136,7 +146,10 @@ function renderCartPage() {
 
   const { items, subtotalVnd, shippingFeeVnd, totalVnd } = getCartDetails();
   if (subtotalEl) subtotalEl.textContent = formatVnd(subtotalVnd);
-  if (shippingEl) shippingEl.textContent = items.length === 0 ? '0đ' : shippingFeeVnd === 0 ? 'Miễn phí' : formatVnd(shippingFeeVnd);
+  if (shippingEl) {
+    shippingEl.textContent =
+      items.length === 0 ? '0đ' : shippingFeeVnd === 0 ? 'Miễn phí' : formatVnd(shippingFeeVnd);
+  }
   if (totalEl) totalEl.textContent = formatVnd(totalVnd);
   if (checkoutLink) checkoutLink.classList.toggle('is-disabled', items.length === 0);
 
@@ -197,6 +210,156 @@ function renderCartPage() {
   });
 }
 
+function stopModalTimers() {
+  if (countdownTimer) clearInterval(countdownTimer);
+  if (pollTimer) clearInterval(pollTimer);
+  countdownTimer = null;
+  pollTimer = null;
+}
+
+function closePaymentModal() {
+  const modal = document.getElementById('payment-qr-modal');
+  if (modal) modal.hidden = true;
+  stopModalTimers();
+}
+
+function showModalDoneState(data, isCod = false) {
+  const modal = document.getElementById('payment-qr-modal');
+  const payStep = document.getElementById('qr-modal-step-pay');
+  const doneStep = document.getElementById('qr-modal-step-done');
+  const doneTitle = document.getElementById('done-modal-title');
+  const doneSummary = document.getElementById('done-modal-summary');
+  if (!modal || !payStep || !doneStep) return;
+
+  stopModalTimers();
+  payStep.hidden = true;
+  doneStep.hidden = false;
+  if (doneTitle) {
+    doneTitle.textContent = isCod
+      ? 'Đặt hàng thành công'
+      : 'Đã ghi nhận xác nhận chuyển khoản';
+  }
+  if (doneSummary) {
+    doneSummary.innerHTML = buildDoneSummaryHtml(data, isCod);
+  }
+  modal.hidden = false;
+}
+
+function openQrPaymentModal(orderData) {
+  const modal = document.getElementById('payment-qr-modal');
+  const payStep = document.getElementById('qr-modal-step-pay');
+  const doneStep = document.getElementById('qr-modal-step-done');
+  if (!modal || !payStep || !doneStep) return;
+
+  activeOrderId = orderData.orderId;
+  payStep.hidden = false;
+  doneStep.hidden = true;
+
+  document.getElementById('qr-order-id').textContent = orderData.orderId;
+  document.getElementById('qr-bank-code').textContent = orderData.qr?.bankCode || '—';
+  document.getElementById('qr-account-number').textContent = orderData.qr?.accountNumber || '—';
+  document.getElementById('qr-account-name').textContent = orderData.qr?.accountName || '—';
+  document.getElementById('qr-amount').textContent = formatVnd(orderData.totalVnd);
+  document.getElementById('qr-payment-code').textContent = orderData.paymentCode;
+  document.getElementById('qr-status-label').textContent = 'Chờ chuyển khoản';
+  document.getElementById('qr-modal-error').textContent = '';
+
+  const paymentPageLink = document.getElementById('open-payment-page-link');
+  if (paymentPageLink) {
+    paymentPageLink.href = `/payment/?orderId=${encodeURIComponent(orderData.orderId)}`;
+  }
+
+  const qrContainer = document.getElementById('qr-image-container');
+  if (qrContainer) {
+    qrContainer.innerHTML = renderQrBoxHtml(
+      orderData.qr,
+      orderData.paymentCode,
+      orderData.totalVnd
+    );
+  }
+
+  stopModalTimers();
+  let remainingSec = (orderData.expiresMinutes || 30) * 60;
+  const countdownEl = document.getElementById('qr-countdown');
+  const renderCountdown = () => {
+    const mins = String(Math.floor(remainingSec / 60)).padStart(2, '0');
+    const secs = String(remainingSec % 60).padStart(2, '0');
+    if (countdownEl) countdownEl.textContent = `${mins}:${secs}`;
+  };
+  renderCountdown();
+  countdownTimer = setInterval(() => {
+    remainingSec = Math.max(0, remainingSec - 1);
+    renderCountdown();
+    if (remainingSec === 0) {
+      stopModalTimers();
+      document.getElementById('qr-status-label').textContent = 'Hết thời gian giữ đơn';
+    }
+  }, 1000);
+
+  // Poll backend payment status in case SePay webhook marks PAID automatically
+  pollTimer = setInterval(async () => {
+    if (!activeOrderId) return;
+    try {
+      const res = await fetch(`${getApiBase()}/orders/${activeOrderId}/payment-status`);
+      if (!res.ok) return;
+      const statusData = await res.json();
+      if (statusData.paymentStatus === 'PAID') {
+        clearCart();
+        showModalDoneState(statusData, false);
+      }
+    } catch {
+      // ignore transient poll error
+    }
+  }, 5000);
+
+  modal.hidden = false;
+  bindCopyChips(modal);
+}
+
+function initModalEvents() {
+  const modal = document.getElementById('payment-qr-modal');
+  const closeBtn = document.getElementById('qr-modal-close');
+  const confirmBtn = document.getElementById('confirm-transfer-btn');
+  const errorEl = document.getElementById('qr-modal-error');
+  if (!modal) return;
+
+  if (closeBtn) {
+    closeBtn.addEventListener('click', closePaymentModal);
+  }
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closePaymentModal();
+  });
+
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', async () => {
+      if (!activeOrderId) return;
+      confirmBtn.disabled = true;
+      const origHtml = confirmBtn.innerHTML;
+      confirmBtn.textContent = 'Đang gửi xác nhận & email đơn hàng...';
+      if (errorEl) errorEl.textContent = '';
+
+      try {
+        const res = await fetch(
+          `${getApiBase()}/orders/${encodeURIComponent(activeOrderId)}/confirm-transfer`,
+          { method: 'POST' }
+        );
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data.error || 'Không thể xác nhận chuyển khoản.');
+        }
+        clearCart();
+        showModalDoneState(data, false);
+      } catch (err) {
+        if (errorEl) errorEl.textContent = err.message;
+      } finally {
+        confirmBtn.disabled = false;
+        confirmBtn.innerHTML = origHtml;
+      }
+    });
+  }
+}
+
 function initCheckoutForm() {
   const form = document.getElementById('checkout-form');
   const giftCheckbox = document.getElementById('gift-wrap-checkbox');
@@ -205,6 +368,7 @@ function initCheckoutForm() {
   const promoInput = document.getElementById('promo-code-input');
   const promoMsg = document.getElementById('promo-message');
   const statusBanner = document.getElementById('order-status-banner');
+  const submitBtn = document.getElementById('checkout-submit-btn');
   if (!form) return;
 
   if (giftCheckbox && giftNoteBox) {
@@ -232,10 +396,10 @@ function initCheckoutForm() {
       }
       if (code === 'MERRY10') {
         promoApplied = true;
-        promoMsg.textContent = 'Đã áp dụng tạm tính ưu đãi 10% (sẽ được xác thực lại ở máy chủ).';
+        promoMsg.textContent = 'Đã áp dụng ưu đãi 10% (máy chủ sẽ xác thực lại khi đặt hàng).';
       } else {
         promoApplied = false;
-        promoMsg.textContent = 'Mã ưu đãi chưa hợp lệ hoặc chưa áp dụng trong bản tĩnh.';
+        promoMsg.textContent = 'Mã ưu đãi chưa hợp lệ.';
       }
       renderSummary();
     });
@@ -248,7 +412,7 @@ function initCheckoutForm() {
     if (err) err.textContent = message || '';
   };
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const { items } = getCartDetails();
     if (items.length === 0) return;
@@ -260,7 +424,10 @@ function initCheckoutForm() {
     const ward = document.getElementById('checkout-ward')?.value.trim() || '';
     const address = document.getElementById('checkout-address')?.value.trim() || '';
     const paymentMethod =
-      form.querySelector('input[name="payment_method"]:checked')?.value || 'COD';
+      form.querySelector('input[name="payment_method"]:checked')?.value || 'SEPAY';
+    const giftWrap = Boolean(giftCheckbox?.checked);
+    const giftNote = document.getElementById('gift-note-input')?.value.trim() || '';
+    const promoCode = promoApplied ? promoInput?.value.trim().toUpperCase() : '';
 
     let hasError = false;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -299,18 +466,51 @@ function initCheckoutForm() {
       return;
     }
 
-    if (statusBanner) {
-      statusBanner.hidden = false;
-      statusBanner.innerHTML =
-        paymentMethod === 'SEPAY'
-          ? `<strong>Dữ liệu đơn hàng hợp lệ (${fullName} · ${phone}).</strong><br>Chức năng tạo đơn trên máy chủ (NestJS + CSV) và QR SePay được triển khai ở Phase 3–4. Bạn có thể xem cấu trúc màn hình thanh toán tại <a href="/payment/" style="text-decoration:underline;">trang hướng dẫn thanh toán</a>.`
-          : `<strong>Dữ liệu đơn hàng COD hợp lệ (${fullName} · ${phone}).</strong><br>Giao diện Phase 2 đã xác thực thông tin giao hàng tới ${address}, ${ward}, ${province}. API lưu đơn hàng vào CSV sẽ được kết nối ở Phase 3.`;
-      statusBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (statusBanner) statusBanner.hidden = true;
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      const res = await fetch(`${getApiBase()}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          items: items.map((i) => ({ slug: i.slug, quantity: i.quantity })),
+          email,
+          customerName: fullName,
+          customerPhone: phone,
+          shippingAddress: `${address}, ${ward}, ${province}`,
+          paymentMethod,
+          giftWrap,
+          giftNote,
+          promoCode,
+        }),
+      });
+
+      const orderData = await res.json();
+      if (!res.ok) {
+        throw new Error(orderData.error || 'Không thể tạo đơn hàng.');
+      }
+
+      if (orderData.paymentMethod === 'SEPAY') {
+        openQrPaymentModal(orderData);
+      } else {
+        clearCart();
+        showModalDoneState(orderData, true);
+      }
+    } catch (err) {
+      if (statusBanner) {
+        statusBanner.hidden = false;
+        statusBanner.innerHTML = `<strong>Không thể xử lý đơn hàng:</strong> ${err.message}<br><span style="font-size:0.75rem;color:var(--color-muted);">Hãy đảm bảo bạn đang chạy server qua <code>npm run preview:web</code> hoặc <code>npm run start:api</code>.</span>`;
+        statusBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = getCartDetails().items.length === 0;
     }
   });
 }
 
 initProvinceSelect();
+initModalEvents();
 renderSummary();
 renderCartPage();
 initCheckoutForm();

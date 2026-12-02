@@ -14,7 +14,7 @@ export const PRODUCTS = [
     "short_description": "Một chút xanh của rừng thông, một chiếc nơ nhung đỏ trầm. Điểm nhấn dịu dàng để chào đón những vị khách và cả mùa Giáng sinh vào nhà.",
     "price_vnd": 690000,
     "compare_at_price_vnd": 790000,
-    "stock_quantity": 18,
+    "stock_quantity": 17,
     "variant_label": "Đường kính 40 cm",
     "primary_image": "/assets/images/placeholders/product-evergreen-wreath.svg",
     "badge": "BÁN CHẠY"
@@ -40,7 +40,7 @@ export const PRODUCTS = [
     "short_description": "Bộ 3 quả bí ngô gốm men lì với sắc đất nung, kem và vàng mật ong, mang hơi thở mùa thu ấm áp lên bàn tiệc.",
     "price_vnd": 450000,
     "compare_at_price_vnd": 0,
-    "stock_quantity": 14,
+    "stock_quantity": 12,
     "variant_label": "Bộ 3 quả gốm men lì",
     "primary_image": "/assets/images/placeholders/product-harvest-pumpkins.svg",
     "badge": ""

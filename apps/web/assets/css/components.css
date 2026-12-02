@@ -416,6 +416,160 @@
   transform: translateY(0);
 }
 
+/* Payment QR Modal Popup */
+.payment-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(24, 41, 34, 0.62);
+}
+
+.payment-modal[hidden] {
+  display: none;
+}
+
+.payment-modal__dialog {
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background-color: var(--color-cream);
+  border: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-card);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  position: relative;
+}
+
+.payment-modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-muted);
+}
+
+.payment-modal__close:hover {
+  color: var(--color-ink);
+}
+
+.payment-modal__title {
+  margin-top: 0.4rem;
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.payment-qr-card {
+  margin-top: 1.25rem;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.payment-qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-cream-soft);
+  border: 1px solid var(--color-border);
+  padding: 0.75rem;
+  min-height: 200px;
+}
+
+.payment-qr-box img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.payment-qr-details {
+  display: grid;
+  gap: 0.65rem;
+  font-size: 0.8125rem;
+}
+
+.payment-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.payment-detail-row__label {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.payment-detail-row__val {
+  font-weight: 600;
+  color: var(--color-ink);
+  text-align: right;
+}
+
+.payment-detail-row__val--price {
+  color: var(--color-burgundy);
+  font-size: 1rem;
+}
+
+.copy-chip {
+  margin-left: 0.4rem;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.6875rem;
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+}
+
+.copy-chip:hover {
+  border-color: var(--color-forest);
+}
+
+.payment-modal__timer {
+  margin-top: 1rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.payment-modal__actions {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.payment-success-box {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  background-color: var(--color-oatmeal);
+  border-left: 3px solid var(--color-forest);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 600px) {
+  .payment-qr-card {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 1024px) {
   .product-grid,
   .search-modal__results {

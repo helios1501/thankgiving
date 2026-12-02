@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hoàn tất món quà của bạn | Merry &amp; Gather</title>
   <meta name="description" content="Thông tin giao hàng, lời nhắn thiệp viết tay miễn phí và phương thức thanh toán tại Merry &amp; Gather.">
+  <meta name="mg-api-base" content="/api/v1">
   <link rel="canonical" href="https://merryandgather.vn/checkout/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Hoàn tất món quà của bạn | Merry &amp; Gather">
@@ -294,6 +295,79 @@
     </div>
   </div>
   <div class="toast" id="mg-toast" role="status" aria-live="polite"></div>
+  <div class="payment-modal" id="payment-qr-modal" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" hidden>
+    <div class="payment-modal__dialog">
+      <button type="button" class="payment-modal__close" id="qr-modal-close" aria-label="Đóng cửa sổ thanh toán">✕</button>
+      <div id="qr-modal-step-pay">
+        <p class="eyebrow">Chuyển khoản ngân hàng</p>
+        <h2 class="payment-modal__title" id="qr-modal-title">Quét mã QR để thanh toán</h2>
+        <p style="margin-top:0.45rem;font-size:0.8125rem;color:var(--color-ink-soft);">
+          Mở ứng dụng ngân hàng, quét mã bên dưới (số tiền và nội dung đã được điền sẵn), sau đó nhấn <strong>Đã chuyển tiền</strong>.
+        </p>
+
+        <div class="payment-qr-card">
+          <div class="payment-qr-box" id="qr-image-container"></div>
+          <div class="payment-qr-details">
+            <div class="payment-detail-row">
+              <span class="payment-detail-row__label">Mã đơn hàng</span>
+              <span class="payment-detail-row__val" id="qr-order-id">—</span>
+            </div>
+            <div class="payment-detail-row">
+              <span class="payment-detail-row__label">Ngân hàng</span>
+              <span class="payment-detail-row__val" id="qr-bank-code">—</span>
+            </div>
+            <div class="payment-detail-row">
+              <span class="payment-detail-row__label">Số tài khoản</span>
+              <span class="payment-detail-row__val">
+                <span id="qr-account-number">—</span>
+                <button type="button" class="copy-chip" data-copy-target="qr-account-number">Sao chép</button>
+              </span>
+            </div>
+            <div class="payment-detail-row">
+              <span class="payment-detail-row__label">Chủ tài khoản</span>
+              <span class="payment-detail-row__val" id="qr-account-name">—</span>
+            </div>
+            <div class="payment-detail-row">
+              <span class="payment-detail-row__label">Số tiền</span>
+              <span class="payment-detail-row__val payment-detail-row__val--price" id="qr-amount">0đ</span>
+            </div>
+            <div class="payment-detail-row" style="border-bottom:0;padding-bottom:0;">
+              <span class="payment-detail-row__label">Nội dung CK</span>
+              <span class="payment-detail-row__val">
+                <span id="qr-payment-code">—</span>
+                <button type="button" class="copy-chip" data-copy-target="qr-payment-code">Sao chép</button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="payment-modal__timer">
+          <span>Trạng thái: <strong id="qr-status-label">Chờ chuyển khoản</strong></span>
+          <span>Giữ đơn trong: <strong id="qr-countdown">30:00</strong></span>
+        </div>
+
+        <p class="form-error" id="qr-modal-error" aria-live="polite" style="margin-top:0.5rem;"></p>
+
+        <div class="payment-modal__actions">
+          <button type="button" class="btn btn--primary btn--full" id="confirm-transfer-btn">
+            <span>Đã chuyển tiền</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <a href="#" id="open-payment-page-link" class="inline-link" style="justify-content:center;font-size:0.75rem;">Mở trang thanh toán riêng ↗</a>
+        </div>
+      </div>
+
+      <div id="qr-modal-step-done" hidden>
+        <p class="eyebrow">Cảm ơn bạn</p>
+        <h2 class="payment-modal__title" id="done-modal-title">Đơn hàng đã được ghi nhận</h2>
+        <div class="payment-success-box" id="done-modal-summary"></div>
+        <div class="payment-modal__actions">
+          <a href="/" class="btn btn--primary btn--full">Về trang chủ ↗</a>
+          <a href="/collections/" class="btn btn--outline btn--full">Tiếp tục xem sản phẩm</a>
+        </div>
+      </div>
+    </div>
+  </div>
   <script type="module" src="/assets/js/main.js"></script>
   <script type="module" src="/assets/js/checkout.js"></script>
 </body>

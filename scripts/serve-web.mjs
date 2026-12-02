@@ -2,6 +2,10 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadDotEnv } from '../apps/api/src/env.mjs';
+import { handleApiRequest } from '../apps/api/src/router.mjs';
+
+await loadDotEnv();
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const webDir = path.resolve(__dirname, '..', 'apps', 'web');
@@ -22,6 +26,9 @@ const MIME = {
 
 const server = http.createServer(async (req, res) => {
   try {
+    const apiHandled = await handleApiRequest(req, res);
+    if (apiHandled) return;
+
     const reqUrl = new URL(req.url || '/', `http://127.0.0.1:${port}`);
     const cleanPath = decodeURIComponent(reqUrl.pathname).replace(/\.\.+/g, '');
     let targetPath = path.join(webDir, cleanPath);

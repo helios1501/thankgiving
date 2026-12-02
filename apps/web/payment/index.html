@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Thanh toán chuyển khoản SePay | Merry &amp; Gather</title>
-  <meta name="description" content="Trạng thái thanh toán QR chuyển khoản SePay theo từng đơn hàng tại Merry &amp; Gather.">
+  <title>Thanh toán chuyển khoản QR | Merry &amp; Gather</title>
+  <meta name="description" content="Quét mã QR chuyển khoản và xác nhận thanh toán đơn hàng tại Merry &amp; Gather.">
+  <meta name="mg-api-base" content="/api/v1">
   <link rel="canonical" href="https://merryandgather.vn/payment/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Thanh toán chuyển khoản SePay | Merry &amp; Gather">
-  <meta property="og:description" content="Trạng thái thanh toán QR chuyển khoản SePay theo từng đơn hàng tại Merry &amp; Gather.">
+  <meta property="og:title" content="Thanh toán chuyển khoản QR | Merry &amp; Gather">
+  <meta property="og:description" content="Quét mã QR chuyển khoản và xác nhận thanh toán đơn hàng tại Merry &amp; Gather.">
   <meta property="og:url" content="https://merryandgather.vn/payment/">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Thanh toán chuyển khoản SePay | Merry &amp; Gather">
-  <meta name="twitter:description" content="Trạng thái thanh toán QR chuyển khoản SePay theo từng đơn hàng tại Merry &amp; Gather.">
+  <meta name="twitter:title" content="Thanh toán chuyển khoản QR | Merry &amp; Gather">
+  <meta name="twitter:description" content="Quét mã QR chuyển khoản và xác nhận thanh toán đơn hàng tại Merry &amp; Gather.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
@@ -55,15 +56,12 @@
     </div>
   </header>
   <main id="main-content">
-    <div class="container" style="padding-block:4rem 5rem;max-width:760px;">
+    <div class="container" style="padding-block:3.5rem 5rem;max-width:680px;">
       <p class="eyebrow">Thanh toán chuyển khoản</p>
-      <h1 class="checkout-hero__title" style="margin-bottom:1rem;">Cổng thanh toán QR SePay (Phase 4)</h1>
-      <div class="summary-box">
-        <p>Theo thiết kế kiến trúc trong <code>project.md</code>, mã QR SePay được tạo động theo từng mã đơn hàng từ NestJS API và chỉ xác nhận trạng thái <strong>PAID</strong> sau khi nhận webhook hợp lệ từ SePay.</p>
-        <p style="margin-top:0.85rem;color:var(--color-muted);">Trong bản dựng giao diện tĩnh (Phase 2), chưa có giao dịch thật nào được tạo hoặc đánh dấu đã thanh toán.</p>
-        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;">
-          <a href="/checkout/" class="btn btn--primary">Quay lại trang thanh toán</a>
-          <a href="/" class="btn btn--outline">Về trang chủ</a>
+      <h1 class="checkout-hero__title" style="margin-bottom:0.75rem;">Quét mã QR để hoàn tất đơn hàng</h1>
+      <div id="payment-page-root">
+        <div class="summary-box">
+          <p>Đang tải thông tin thanh toán...</p>
         </div>
       </div>
     </div>
@@ -117,5 +115,6 @@
   </div>
   <div class="toast" id="mg-toast" role="status" aria-live="polite"></div>
   <script type="module" src="/assets/js/main.js"></script>
+  <script type="module" src="/assets/js/payment.js"></script>
 </body>
 </html>
