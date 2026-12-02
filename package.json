@@ -1,0 +1,16 @@
+{
+  "name": "merry-and-gather",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Merry & Gather seasonal home decor and gift store — static HTML generator from single CSV source of truth",
+  "type": "module",
+  "scripts": {
+    "validate:csv": "node scripts/validate-csv.mjs",
+    "build:web": "node scripts/build-static-pages.mjs && node scripts/generate-sitemap.mjs",
+    "build": "npm run validate:csv && npm run build:web",
+    "preview:web": "node scripts/serve-web.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

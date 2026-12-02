@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Bộ bí ngô Harvest (ảnh minh họa placeholder)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAE3D5"/>
+      <stop offset="65%" stop-color="#DFD6C5"/>
+      <stop offset="100%" stop-color="#CEC3AE"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <!-- Linen runner -->
+  <polygon points="40,595 860,555 900,900 0,900" fill="#EAE2D2"/>
+  <ellipse cx="450" cy="645" rx="310" ry="62" fill="#B7AA95" opacity="0.28"/>
+  <!-- Terracotta pumpkin (left) -->
+  <g transform="translate(275,540)">
+    <ellipse cx="0" cy="0" rx="115" ry="90" fill="#B96543"/>
+    <ellipse cx="-42" cy="4" rx="52" ry="86" fill="#C5714E"/>
+    <ellipse cx="42" cy="4" rx="52" ry="86" fill="#AD5B3B"/>
+    <ellipse cx="0" cy="6" rx="44" ry="88" fill="#CE7954"/>
+    <path d="M-8 -84 Q-2 -118 14 -128 L24 -120 Q12 -102 8 -82 Z" fill="#725339"/>
+  </g>
+  <!-- Ochre pumpkin (right) -->
+  <g transform="translate(620,535)">
+    <ellipse cx="0" cy="0" rx="112" ry="92" fill="#C69553"/>
+    <ellipse cx="-40" cy="4" rx="50" ry="88" fill="#D2A261"/>
+    <ellipse cx="40" cy="4" rx="50" ry="88" fill="#B58648"/>
+    <ellipse cx="0" cy="6" rx="44" ry="90" fill="#DBA966"/>
+    <path d="M-8 -86 Q0 -116 12 -124 L22 -116 Q10 -98 8 -84 Z" fill="#725339"/>
+  </g>
+  <!-- Cream ceramic pumpkin (center foreground) -->
+  <g transform="translate(450,585)">
+    <ellipse cx="0" cy="0" rx="108" ry="86" fill="#EAE0CE"/>
+    <ellipse cx="-38" cy="4" rx="48" ry="82" fill="#F2EAD9"/>
+    <ellipse cx="38" cy="4" rx="48" ry="82" fill="#DDD1BC"/>
+    <ellipse cx="0" cy="6" rx="42" ry="84" fill="#F7F1E4"/>
+    <path d="M-7 -80 Q-4 -108 10 -116 L18 -108 Q8 -94 6 -78 Z" fill="#8A6C4B"/>
+  </g>
+  <!-- Dried autumn leaves -->
+  <ellipse cx="185" cy="685" rx="28" ry="12" fill="#8F5636" transform="rotate(-18 185 685)"/>
+  <ellipse cx="725" cy="675" rx="26" ry="11" fill="#7D4C32" transform="rotate(24 725 675)"/>
+</svg>

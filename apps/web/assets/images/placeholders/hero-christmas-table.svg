@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" role="img" aria-label="Bàn tiệc Giáng sinh ấm áp với nến và cây thông (ảnh placeholder)">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E3227"/>
+      <stop offset="55%" stop-color="#272019"/>
+      <stop offset="100%" stop-color="#191612"/>
+    </linearGradient>
+    <radialGradient id="treeGlow" cx="76%" cy="28%" r="36%">
+      <stop offset="0%" stop-color="#F6CE78" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#B97B2F" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#191612" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="candleGlow1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE69A" stop-opacity="0.85"/>
+      <stop offset="45%" stop-color="#E79E44" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#E79E44" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="840" fill="url(#bg)"/>
+  <rect width="1200" height="840" fill="url(#treeGlow)"/>
+  <!-- Warm fireplace arch on right -->
+  <path d="M970 500 L970 300 Q1060 250 1150 300 L1150 500 Z" fill="#1D1611" stroke="#4D3D2E" stroke-width="6"/>
+  <ellipse cx="1060" cy="445" rx="52" ry="34" fill="#D9722E" opacity="0.55"/>
+  <ellipse cx="1060" cy="455" rx="34" ry="22" fill="#FFD173" opacity="0.7"/>
+  <!-- Christmas tree -->
+  <g opacity="0.92">
+    <polygon points="880,70 790,220 970,220" fill="#233B2C"/>
+    <polygon points="880,150 750,330 1010,330" fill="#1D3326"/>
+    <polygon points="880,245 715,455 1045,455" fill="#182C20"/>
+    <!-- Tree lights -->
+    <g fill="#FFE28A">
+      <circle cx="880" cy="115" r="4"/><circle cx="845" cy="175" r="4"/><circle cx="915" cy="188" r="4"/>
+      <circle cx="810" cy="255" r="4.5"/><circle cx="875" cy="240" r="4"/><circle cx="940" cy="275" r="4.5"/>
+      <circle cx="775" cy="350" r="4.5"/><circle cx="855" cy="330" r="5"/><circle cx="930" cy="365" r="4.5"/>
+      <circle cx="985" cy="395" r="4"/><circle cx="820" cy="415" r="4.5"/><circle cx="905" cy="425" r="4.5"/>
+    </g>
+  </g>
+  <!-- Wooden dining table -->
+  <polygon points="0,560 440,400 1090,460 1200,840 0,840" fill="#5A3F2B"/>
+  <polygon points="0,560 440,400 1090,460 880,840 0,840" fill="#6B4B33"/>
+  <!-- Garland along table center -->
+  <path d="M180 570 Q430 480 680 485 Q820 490 950 520" stroke="#244232" stroke-width="58" stroke-linecap="round" fill="none"/>
+  <path d="M210 560 Q450 475 680 485 Q810 492 920 518" stroke="#315742" stroke-width="32" stroke-linecap="round" fill="none"/>
+  <!-- Plates & burgundy napkins -->
+  <g>
+    <ellipse cx="260" cy="690" rx="108" ry="62" fill="#EFE9DE" stroke="#D5CBBC" stroke-width="4"/>
+    <ellipse cx="260" cy="690" rx="72" ry="40" fill="#F8F4EC"/>
+    <path d="M205 675 L295 660 L325 715 L235 732 Z" fill="#6F2834"/>
+    <ellipse cx="520" cy="600" rx="84" ry="48" fill="#EFE9DE" stroke="#D5CBBC" stroke-width="3"/>
+    <path d="M480 585 L555 574 L575 616 L498 628 Z" fill="#6F2834"/>
+    <ellipse cx="755" cy="545" rx="68" ry="38" fill="#EFE9DE" stroke="#D5CBBC" stroke-width="3"/>
+    <path d="M724 532 L782 525 L796 558 L738 566 Z" fill="#6F2834"/>
+  </g>
+  <!-- Wine glasses -->
+  <g stroke="#EDE6D8" stroke-width="2" fill="#FFFFFF" fill-opacity="0.14">
+    <ellipse cx="410" cy="655" rx="22" ry="26"/>
+    <line x1="410" y1="681" x2="410" y2="735"/>
+    <ellipse cx="410" cy="738" rx="18" ry="6"/>
+    <ellipse cx="645" cy="575" rx="18" ry="22"/>
+    <line x1="645" y1="597" x2="645" y2="640"/>
+    <ellipse cx="645" cy="642" rx="15" ry="5"/>
+  </g>
+  <!-- Taper candles -->
+  <g>
+    <circle cx="420" cy="370" r="85" fill="url(#candleGlow1)"/>
+    <rect x="415" y="388" width="10" height="125" rx="3" fill="#F4ECDC"/>
+    <ellipse cx="420" cy="373" rx="6" ry="13" fill="#FFD97D"/>
+    <rect x="404" y="510" width="32" height="10" rx="3" fill="#B58E4C"/>
+
+    <circle cx="565" cy="340" r="78" fill="url(#candleGlow1)"/>
+    <rect x="560" y="358" width="9" height="120" rx="3" fill="#F4ECDC"/>
+    <ellipse cx="564" cy="343" rx="5.5" ry="12" fill="#FFD97D"/>
+    <rect x="550" y="476" width="28" height="9" rx="3" fill="#B58E4C"/>
+
+    <circle cx="715" cy="365" r="70" fill="url(#candleGlow1)"/>
+    <rect x="711" y="380" width="8" height="105" rx="3" fill="#F4ECDC"/>
+    <ellipse cx="715" cy="366" rx="5" ry="11" fill="#FFD97D"/>
+  </g>
+</svg>

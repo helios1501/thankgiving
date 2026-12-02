@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-label="Nến thơm Winter Glow (ảnh minh họa placeholder)">
+  <defs>
+    <linearGradient id="sceneBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D7CCBA"/>
+      <stop offset="65%" stop-color="#C8BAA4"/>
+      <stop offset="100%" stop-color="#B1A18A"/>
+    </linearGradient>
+    <radialGradient id="flameGlow" cx="50%" cy="32%" r="35%">
+      <stop offset="0%" stop-color="#FFE7A6" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FFE7A6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#sceneBg)"/>
+  <!-- Linen surface -->
+  <polygon points="0,610 900,565 900,900 0,900" fill="#E3DACB"/>
+  <!-- Travertine stone coaster -->
+  <polygon points="155,660 665,610 770,745 215,815" fill="#D2C7B4" stroke="#BEB19B" stroke-width="3"/>
+  <polygon points="155,660 215,815 215,845 155,690" fill="#B5A892"/>
+  <polygon points="215,815 770,745 770,775 215,845" fill="#C2B6A0"/>
+  <!-- Pine sprig & cinnamon sticks -->
+  <path d="M580 715 Q680 680 775 705" stroke="#2D4A36" stroke-width="20" stroke-linecap="round" fill="none"/>
+  <rect x="615" y="750" width="135" height="22" rx="10" fill="#7B4B2A" transform="rotate(8 615 750)"/>
+  <rect x="640" y="772" width="130" height="20" rx="9" fill="#673C20" transform="rotate(-5 640 772)"/>
+  <!-- Flame glow -->
+  <circle cx="450" cy="300" r="240" fill="url(#flameGlow)"/>
+  <!-- Amber glass candle jar -->
+  <rect x="315" y="340" width="270" height="335" rx="22" fill="#7D451B" opacity="0.93"/>
+  <ellipse cx="450" cy="340" rx="135" ry="24" fill="#9D5E2A"/>
+  <ellipse cx="450" cy="342" rx="115" ry="17" fill="#F2E4CC" opacity="0.88"/>
+  <!-- Flame -->
+  <line x1="450" y1="335" x2="450" y2="305" stroke="#2F241C" stroke-width="4"/>
+  <path d="M450 232 C472 268 475 304 450 315 C425 304 428 268 450 232 Z" fill="#FFCB5C"/>
+  <path d="M450 256 C462 278 463 300 450 308 C437 300 438 278 450 256 Z" fill="#FFF7D6"/>
+  <!-- Blank minimalist cream label -->
+  <rect x="352" y="425" width="196" height="175" rx="4" fill="#F7F2E8"/>
+</svg>
