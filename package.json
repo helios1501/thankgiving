@@ -2,16 +2,25 @@
   "name": "merry-and-gather",
   "version": "0.1.0",
   "private": true,
-  "description": "Merry & Gather seasonal home decor and gift store — static HTML generator from single CSV source of truth",
-  "type": "module",
+  "description": "Merry & Gather seasonal home decor and gift store — Next.js App Router with Google Sheets (read-only) catalog and email order notifications",
   "scripts": {
-    "validate:csv": "node scripts/validate-csv.mjs",
-    "build:web": "node scripts/build-static-pages.mjs && node scripts/generate-sitemap.mjs",
-    "build:api": "npm --prefix apps/api run build",
-    "build": "npm run validate:csv && npm run build:web && npm run build:api",
-    "start:api": "npm --prefix apps/api run start:prod",
-    "preview:web": "node scripts/serve-web.mjs",
-    "dev": "node scripts/dev.mjs"
+    "dev": "next dev --port 3000",
+    "build": "next build",
+    "build:next": "next build",
+    "start": "next start --port 3000"
+  },
+  "dependencies": {
+    "next": "^15.2.0",
+    "nodemailer": "^6.9.16",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/nodemailer": "^6.4.17",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
   },
   "engines": {
     "node": ">=20.0.0"

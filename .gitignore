@@ -1,7 +1,9 @@
-# Dependencies
+# Dependencies & Next.js build output
 node_modules/
-apps/api/node_modules/
-apps/api/dist/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
 
 # Environment variables
 .env
